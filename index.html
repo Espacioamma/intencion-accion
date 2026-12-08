@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>De la intención a la acción</title>
+<meta name="description" content="Tu compañera de 30 días para sostener lo que te proponés. Por Jeninfer Artigas.">
+<meta name="theme-color" content="#71877A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EEE4;--card:#FBF8F2;--ink:#3b302e;--soft:#776a66;--green:#71877A;--brown:#544542;--terra:#A76D5E;--gold:#C4A071;--sage:#98A086;--line:#e3d8c8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 18px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:700 20px/1.1 Fraunces,Georgia,serif}
+.brand small{display:block;font:400 13px Lato,sans-serif;opacity:.85;margin-top:2px}
+.gear{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:8px 14px;font:700 14px Lato,sans-serif;cursor:pointer;min-height:40px}
+main{padding:20px 0 8px}
+h1{font:700 clamp(30px,8vw,40px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px;color:var(--brown)}
+h2{font:700 22px/1.15 Fraunces,Georgia,serif;margin:0 0 10px;color:var(--brown)}
+p{margin:0 0 10px}
+.muted{color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.quote{background:var(--brown);color:#F4EEE4;border:0}
+.quote p{font:500 21px/1.3 Fraunces,Georgia,serif;margin:0}
+.quote small{display:block;margin-top:8px;color:var(--gold);font-size:13px}
+.intent{border-left:5px solid var(--gold)}
+.tag{display:inline-block;background:var(--sage);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.reset{background:#f7e9e3;border-color:#e6c7bb}
+.reset ol{margin:6px 0 0;padding-left:20px}
+.stats{display:flex;gap:22px;margin:6px 0 16px}
+.stats b{display:block;font:700 30px/1 Fraunces,Georgia,serif;color:var(--terra)}
+.stats span{font-size:14px;color:var(--soft)}
+.energy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.energy button,.chip{font:700 15px Lato,sans-serif;border:2px solid var(--green);background:transparent;color:var(--green);border-radius:12px;padding:12px 6px;cursor:pointer;min-height:48px}
+.energy button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--green);color:#fff}
+.plan{background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.plan b{color:var(--green)}
+.btn{display:block;width:100%;font:700 17px Lato,sans-serif;background:var(--terra);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;min-height:52px;text-align:center;text-decoration:none}
+.btn.alt{background:transparent;color:var(--terra);border:2px solid var(--terra)}
+.btn+.btn{margin-top:10px}
+.done{background:var(--green);color:#fff;border:0}
+.done h2{color:#fff}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],input[type=date],textarea{width:100%;font:16px Lato,sans-serif;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;font-size:14px;min-height:44px}
+.phr{display:block;width:100%;text-align:left;font:500 17px/1.3 Fraunces,Georgia,serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer;color:var(--ink)}
+.phr[aria-pressed=true]{border:2px solid var(--gold);background:#fbf3e6}
+.grid30{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;border:2px solid var(--line);color:var(--soft);background:#fff}
+.cell.on{background:var(--green);border-color:var(--green);color:#fff}
+.cell.today{border-color:var(--terra);color:var(--terra)}
+.cell.on.today{color:#fff}
+.cell.future{background:transparent;border-style:dashed}
+.week{border-top:1px solid var(--line);padding:10px 0}
+.week:first-child{border-top:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{background:none;border:0;font:700 14px Lato,sans-serif;color:var(--soft);padding:14px 4px;min-height:60px;cursor:pointer;border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--green);border-top-color:var(--green)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--brown);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;max-width:90vw}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:18px 0 8px}
+.warn{color:var(--terra);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">De la intención a la acción<small>Tu compañera de 30 días · Jeninfer Artigas</small></div><button class="gear" id="gear" hidden>Ajustes</button></div></header>
+<main class="wrap" id="app"><p class="muted">Cargando…</p></main>
+<nav id="nav" hidden><div class="wrap">
+  <button data-tab="hoy">Hoy</button>
+  <button data-tab="semana">Mi semana</button>
+  <button data-tab="camino">Mi camino</button>
+</div></nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const KEY="intencion_accion_v1";
+const FINGI="https://wa.me/5492942449119?text=Hola%20Jei!%20Termin%C3%A9%20mis%2030%20d%C3%ADas%20con%20la%20app%20y%20quiero%20saber%20de%20Fing%C3%AD%20Excelencia";
+const AREAS=[
+  {id:"salud",n:"Salud y cuerpo",f:["Mi cuerpo es mi casa: hoy lo cuido con algo chiquito.","Descansar también es avanzar.","Me muevo con amor, no con exigencia."]},
+  {id:"trabajo",n:"Trabajo y profesión",f:["Foco en lo urgente; lo demás puede esperar con dignidad.","Hago primero lo importante y suelto lo que no es mío.","Mi energía va donde está mi prioridad."]},
+  {id:"dinero",n:"Dinero",f:["Cada decisión chiquita ordena mi abundancia.","Miro mis números con calma, sin miedo.","Valoro mi trabajo y lo cobro con amor."]},
+  {id:"amor",n:"Amor y pareja",f:["Me doy el mismo amor que doy.","Elijo encuentros que me nutren.","Digo lo que siento con ternura y claridad."]},
+  {id:"familia",n:"Familia",f:["Estoy presente, aunque sea un rato.","Pongo límites con amor.","Mi casa también es un lugar para mí."]},
+  {id:"amistades",n:"Amistades",f:["Me hago tiempo para quienes me hacen bien.","Una charla sincera también me sostiene.","Comparto sin dejarme de lado."]},
+  {id:"crecimiento",n:"Crecimiento y espiritualidad",f:["Confío en lo que ya sé.","Vuelvo a mí, una y otra vez.","Mi práctica es mi refugio, aunque sea breve."]},
+  {id:"disfrute",n:"Disfrute y tiempo libre",f:["El disfrute también es parte del plan.","Me permito pausar sin culpa.","Hago lugar para lo que me hace sonreír."]}
+];
+const GENERAL=["Hoy vuelvo a lo posible, no a lo perfecto.","No necesito sentirme lista: necesito un paso claro.","Mi semana se sostiene con presencia, no con presión.","Si me atraso, me reencuentro. Eso también es avance.","La disciplina flexible me cuida.","Hago lugar para lo importante en el día real.","Sostener es volver, aunque sea en versión chiquita."];
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const nice=s=>{const d=parse(s);return d.getDate()+" de "+MES[d.getMonth()]};
+const weekKey=s=>{const d=parse(s);d.setDate(d.getDate()-d.getDay());return ymd(d)};
+
+let S=null,tab="hoy";
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("Este navegador no deja guardar. Probá abrir la app en Chrome o Safari.");return false}}
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600)}
+
+const dayNum=()=>diff(S.inicio,today())+1;
+const doneDays=()=>Object.keys(S.dias||{}).filter(k=>S.dias[k].hecho).sort();
+function gap(){const d=doneDays();const last=d.length?d[d.length-1]:addDays(S.inicio,-1);return diff(last,today())}
+const area=id=>AREAS.find(a=>a.id===id);
+function phraseToday(){const w=(S.semanas||{})[weekKey(today())];const pool=w&&w.area?area(w.area).f.concat(GENERAL):GENERAL;return pool[(dayNum()+pool.length*7)%pool.length]}
+
+function setup(){
+  $("#nav").hidden=true;$("#gear").hidden=true;
+  const v=S||{};
+  $("#app").innerHTML=`
+  <h1>${S?"Ajustes":"Bienvenida"}</h1>
+  ${S?"":`<div class="card quote"><p>No necesitás exigirte más. Necesitás una forma posible de continuar.</p><small>Jeninfer Artigas</small></div>
+  <p>Esta app te acompaña 30 días para pasar de la intención a la acción, con tu propio ritmo. Empezá contándome qué querés sostener.</p>`}
+  <form id="f">
+    <label for="nombre">¿Cómo te llamás?</label>
+    <input type="text" id="nombre" maxlength="40" value="${esc(v.nombre)}" placeholder="Tu nombre">
+    <label for="objetivo">¿Qué querés empezar a sostener?<small>Uno solo. Por ejemplo: "leer antes de dormir" o "mover el cuerpo".</small></label>
+    <input type="text" id="objetivo" maxlength="120" required value="${esc(v.objetivo)}" placeholder="Quiero…">
+    <label for="planA">Plan A · día con energía<small>Tu versión completa. Ej.: 30 minutos de lectura.</small></label>
+    <input type="text" id="planA" maxlength="120" required value="${esc(v.planA)}">
+    <label for="planB">Plan B · día medio<small>Una versión más corta. Ej.: 15 minutos.</small></label>
+    <input type="text" id="planB" maxlength="120" required value="${esc(v.planB)}">
+    <label for="planC">Plan C · día difícil (tu mínimo)<small>Tan chiquito que lo puedas hacer cansada. Ej.: leer una página.</small></label>
+    <input type="text" id="planC" maxlength="120" required value="${esc(v.planC)}">
+    <label for="inicio">Día 1 de tu recorrido</label>
+    <input type="date" id="inicio" required value="${esc(v.inicio||today())}">
+    <p style="margin-top:18px"><button class="btn" type="submit">${S?"Guardar cambios":"Empezar mi día 1"}</button></p>
+  </form>
+  ${S?`<button class="btn alt" id="volver">Volver sin guardar</button>
+  <div class="card" style="margin-top:20px"><h2>Empezar de nuevo</h2><p class="muted">Borra tus días y tus semanas de este celular.</p><button class="btn alt" id="borrar">Empezar de nuevo</button><p class="warn" id="conf" hidden>Tocá otra vez para confirmar.</p></div>`:""}
+  <p class="muted" style="margin-top:16px">Tus datos se guardan solo en este celular. Si borrás los datos del navegador o cambiás de teléfono, se pierden.</p>`;
+  $("#f").addEventListener("submit",e=>{
+    e.preventDefault();
+    const g=id=>$("#"+id).value.trim();
+    S=Object.assign(S||{dias:{},semanas:{}},{nombre:g("nombre"),objetivo:g("objetivo"),planA:g("planA"),planB:g("planB"),planC:g("planC"),inicio:g("inicio")||today()});
+    if(save()){tab="hoy";render();toast(S.nombre?`¡Bienvenida, ${S.nombre}!`:"¡Listo!")}
+  });
+  if(S){
+    $("#volver").onclick=()=>render();
+    let armed=false;$("#borrar").onclick=()=>{if(!armed){armed=true;$("#conf").hidden=false;return}try{localStorage.removeItem(KEY)}catch(e){}S=null;setup()};
+  }
+}
+
+function hoy(){
+  const t=today(),d=(S.dias||{})[t]||{},n=dayNum(),w=(S.semanas||{})[weekKey(t)],g=gap();
+  const plan={alta:["A",S.planA],media:["B",S.planB],baja:["C",S.planC]}[d.energia];
+  return `
+  <h1>${n<1?"Tu recorrido empieza el "+esc(nice(S.inicio)):n<=30?"Día "+n+" de 30":"Día "+n+" · seguís"}</h1>
+  <p class="muted">${S.nombre?esc(S.nombre)+", estás":"Estás"} sosteniendo: <b>${esc(S.objetivo)}</b></p>
+  <div class="stats"><div><b>${doneDays().length}</b><span>días que volviste</span></div><div><b>${Math.max(0,Math.min(30,30-n))}</b><span>días por delante</span></div></div>
+  <div class="card quote"><p>${esc(phraseToday())}</p><small>Frase de hoy</small></div>
+  ${w&&w.area?`<div class="card intent"><span class="tag">${esc(area(w.area).n)}</span><p><b>Tu intención de esta semana:</b> ${esc(w.intencion)}</p>${w.frase?`<p class="muted">“${esc(w.frase)}”</p>`:""}</div>`
+  :`<div class="card intent"><h2>Elegí tu intención de la semana</h2><p class="muted">Un área de tu vida y una intención para darle foco a estos días.</p><button class="btn alt" data-go="semana">Elegir mi intención</button></div>`}
+  ${g>=3&&!d.hecho?`<div class="card reset"><h2>RESET: volvé sin empezar de cero</h2><p>Pasaron ${g} días. No hace falta recuperar todo: hace falta tu próximo paso.</p><ol><li><b>Hoy:</b> mirá sin juzgar qué pasó.</li><li><b>Mañana:</b> achicá la meta y quedate con tu plan C.</li><li><b>Pasado:</b> volvé con tu mínimo y registralo acá.</li></ol></div>`:""}
+  ${d.hecho?`<div class="card done"><h2>Hoy volviste 🌿</h2><p>Eso cuenta. ${d.nota?"“"+esc(d.nota)+"”":""}</p><button class="btn alt" id="undo" style="color:#fff;border-color:#fff">Desmarcar</button></div>`:`
+  <div class="card">
+    <h2>¿Cómo viene tu energía hoy?</h2>
+    <div class="energy">${[["alta","Alta"],["media","Media"],["baja","Baja"]].map(([k,v])=>`<button data-en="${k}" aria-pressed="${d.energia===k}">${v}</button>`).join("")}</div>
+    ${plan?`<div class="plan"><b>Hoy te toca tu plan ${plan[0]}:</b><br>${esc(plan[1])}</div>
+    <label for="nota">Hoy volví con… <small>Opcional, una línea para tu yo de mañana.</small></label>
+    <input type="text" id="nota" maxlength="140" value="${esc(d.nota)}">
+    <p style="margin-top:14px"><button class="btn" id="hice">Lo hice</button></p>`:`<p class="muted">Elegí tu energía y te muestro qué versión hacer hoy.</p>`}
+  </div>`}`;
+}
+
+function semana(){
+  const k=weekKey(today()),w=Object.assign({area:"",intencion:"",frase:""},(S.semanas||{})[k]),a=w.area?area(w.area):null;
+  const past=Object.keys(S.semanas||{}).filter(x=>x!==k&&S.semanas[x].area).sort().reverse();
+  return `
+  <h1>Mi semana</h1>
+  <p class="muted">Semana del ${esc(nice(k))} al ${esc(nice(addDays(k,6)))} · tu Domingo Reset</p>
+  <div class="card">
+    <h2>1 · Elegí un área de tu vida</h2>
+    <p class="muted">Mirá tu semana: ¿dónde necesitás poner el foco?</p>
+    <div class="chips">${AREAS.map(x=>`<button class="chip" data-area="${x.id}" aria-pressed="${w.area===x.id}">${esc(x.n)}</button>`).join("")}</div>
+  </div>
+  <div class="card">
+    <h2>2 · Escribí tu intención</h2>
+    <textarea id="intencion" maxlength="400" placeholder="Ej.: Esta semana es full trabajo: reuniones, cierre de notas, mesas de examen. Mi intención es planificar mi semana para no sobrecargarme y no sumar tareas que me quiten tiempo y energía. Foco en lo urgente.">${esc(w.intencion)}</textarea>
+  </div>
+  <div class="card">
+    <h2>3 · Elegí tu frase</h2>
+    ${a?a.f.concat(GENERAL.slice(0,2)).map(f=>`<button class="phr" data-fr="${esc(f)}" aria-pressed="${w.frase===f}">${esc(f)}</button>`).join(""):`<p class="muted">Primero elegí un área y te propongo frases.</p>`}
+    <label for="propia">O escribí la tuya</label>
+    <input type="text" id="propia" maxlength="140" value="${esc(a&&a.f.concat(GENERAL).includes(w.frase)?"":w.frase)}">
+  </div>
+  <button class="btn" id="guardarSemana">Guardar mi semana</button>
+  <div class="card" style="margin-top:16px"><h2>Tus planes para esta semana</h2>
+    <div class="plan"><b>A · con energía:</b> ${esc(S.planA)}</div><div class="plan"><b>B · día medio:</b> ${esc(S.planB)}</div><div class="plan"><b>C · día difícil:</b> ${esc(S.planC)}</div>
+    <p class="muted">¿Hay que ajustarlos? Cambialos en Ajustes.</p></div>
+  ${past.length?`<div class="card"><h2>Semanas anteriores</h2>${past.map(x=>`<div class="week"><span class="tag">${esc(area(S.semanas[x].area).n)}</span><p class="muted" style="margin:0">Semana del ${esc(nice(x))}</p><p style="margin:4px 0 0">${esc(S.semanas[x].intencion)}</p></div>`).join("")}</div>`:""}`;
+}
+
+function camino(){
+  const n=dayNum(),t=today();
+  const cells=Array.from({length:30},(_,i)=>{const day=addDays(S.inicio,i),on=S.dias[day]&&S.dias[day].hecho;return `<div class="cell${on?" on":""}${day===t?" today":""}${day>t?" future":""}">${i+1}</div>`}).join("");
+  return `
+  <h1>Mi camino</h1>
+  <p class="muted">Cada cuadrito verde es un día que volviste. Los vacíos no son fracasos: son parte del camino.</p>
+  <div class="card"><div class="grid30">${cells}</div></div>
+  <div class="stats"><div><b>${doneDays().length}</b><span>días que volviste</span></div><div><b>${Object.values(S.semanas||{}).filter(x=>x.area).length}</b><span>semanas con intención</span></div></div>
+  ${n>=30?`<div class="card done"><h2>Completaste tus 30 días 🌿</h2><p>Volviste ${doneDays().length} veces. Eso es confianza construida, día a día.</p><p>Si querés seguir profundizando en las áreas de tu vida, te invito a <b>Fingí excelencia</b>, mi programa para habitar la mujer que querés ser.</p><a class="btn" style="background:#fff;color:var(--green)" href="${FINGI}" target="_blank" rel="noopener">Quiero saber más</a></div>`
+  :`<div class="card"><h2>Al terminar tus 30 días</h2><p class="muted">Vas a ver acá tu recorrido completo y una invitación especial para seguir profundizando.</p></div>`}`;
+}
+
+function render(){
+  if(!S){setup();return}
+  $("#nav").hidden=false;$("#gear").hidden=false;
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
+  $("#app").innerHTML=(tab==="semana"?semana():tab==="camino"?camino():hoy())+`<footer>Jeninfer Artigas · @espacioamma</footer>`;
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-go]");if(!b||!S)return;
+  const t=today();S.dias=S.dias||{};S.semanas=S.semanas||{};
+  if(b.dataset.tab){tab=b.dataset.tab;render();return}
+  if(b.dataset.go){tab=b.dataset.go;render();return}
+  if(b.id==="gear"){setup();return}
+  if(b.dataset.en){S.dias[t]=Object.assign({},S.dias[t],{energia:b.dataset.en});save();render();return}
+  if(b.id==="hice"){S.dias[t]=Object.assign({},S.dias[t],{hecho:true,nota:($("#nota")||{}).value?.trim()||""});if(save())toast("¡Volviste! Eso cuenta.");render();return}
+  if(b.id==="undo"){S.dias[t]=Object.assign({},S.dias[t],{hecho:false});save();render();return}
+  const k=weekKey(t);
+  if(b.dataset.area){const keep=($("#intencion")||{}).value||"";S.semanas[k]=Object.assign({},S.semanas[k],{area:b.dataset.area,intencion:keep});save();render();return}
+  if(b.dataset.fr){document.querySelectorAll(".phr").forEach(p=>p.setAttribute("aria-pressed",p===b));$("#propia").value="";return}
+  if(b.id==="guardarSemana"){
+    const w=S.semanas[k]||{};const sel=document.querySelector('.phr[aria-pressed="true"]');
+    const intencion=$("#intencion").value.trim(),frase=$("#propia").value.trim()||(sel?sel.dataset.fr:"");
+    if(!w.area){toast("Elegí primero un área de tu vida.");return}
+    if(!intencion){toast("Escribí tu intención de la semana.");return}
+    S.semanas[k]=Object.assign({},w,{intencion,frase});if(save()){toast("Semana guardada 🌿");tab="hoy";render()}
+  }
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="intencion"&&S){const k=weekKey(today());if(S.semanas&&S.semanas[k]){S.semanas[k].intencion=e.target.value;save()}}
+});
+render();
+}
+</script>
+</body>
+</html>
