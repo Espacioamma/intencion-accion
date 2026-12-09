@@ -1,0 +1,276 @@
+/* ============================================================
+   AMMA Espacio Holístico — sistema editorial para PDF (A4)
+   Paleta: Sage #98A086 · Dusty Rose #A76D5E · Golden Tan #C4A071
+           Warm Beige #DFCCB1 · Terracotta Brown #846044
+   ============================================================ */
+
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; src: url(fonts/cormorant-garamond-latin-500-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(fonts/cormorant-garamond-latin-500-italic.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: normal; src: url(fonts/cormorant-garamond-latin-600-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: italic; src: url(fonts/cormorant-garamond-latin-600-italic.woff2); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400; font-style: normal; src: url(fonts/nunito-sans-latin-400-normal.woff2); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400; font-style: italic; src: url(fonts/nunito-sans-latin-400-italic.woff2); }
+@font-face { font-family: "Nunito Sans"; font-weight: 600; font-style: normal; src: url(fonts/nunito-sans-latin-600-normal.woff2); }
+@font-face { font-family: "Nunito Sans"; font-weight: 700; font-style: normal; src: url(fonts/nunito-sans-latin-700-normal.woff2); }
+
+:root {
+  --sage: #98A086;
+  --rose: #A76D5E;
+  --tan: #C4A071;
+  --beige: #DFCCB1;
+  --terra: #846044;
+  --paper: #FBF7F1;          /* Warm Beige muy suave: fondo de página */
+  --surface: #F2E9DC;        /* Warm Beige suave: superficies */
+  --ink: #3F342C;            /* texto de lectura (marrón profundo neutro) */
+  --ink-soft: #6E5E51;
+}
+
+@page {
+  size: A4;
+  margin: 24mm 30mm 26mm 30mm;
+  background: var(--paper);
+  @bottom-right {
+    content: "@espacioamma";
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.06em;
+    color: var(--sage);
+    vertical-align: middle;
+    padding-bottom: 2mm;
+  }
+  @bottom-left {
+    content: counter(page);
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 7.5pt;
+    color: var(--tan);
+    vertical-align: middle;
+    padding-bottom: 2mm;
+  }
+}
+@page cover {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page plain {
+  @bottom-left { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.62;
+  color: var(--ink);
+  text-align: left;
+  hyphens: none;
+  orphans: 3; widows: 3;
+}
+
+p { margin: 0 0 3.4mm; }
+strong { font-weight: 700; color: var(--terra); }
+em { font-style: italic; }
+
+/* ---------- Portada ---------- */
+.cover {
+  page: cover;
+  position: relative;
+  width: 210mm; height: 297mm;
+  background: var(--paper);
+  overflow: hidden;
+  break-after: page;
+}
+.cover .photo {
+  position: absolute; top: 0; left: 0; right: 0; height: 168mm;
+  background-size: cover; background-position: center 30%;
+}
+.cover .band {
+  position: absolute; left: 0; right: 0; top: 168mm; bottom: 0;
+  padding: 16mm 24mm 0 24mm;
+}
+.cover .kicker {
+  font-size: 8pt; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--sage); font-weight: 700; margin-bottom: 6mm;
+}
+.cover h1 {
+  font-family: "Cormorant", serif; font-weight: 600;
+  font-size: 34pt; line-height: 1.04; color: var(--terra); margin: 0 0 5mm;
+}
+.cover .sub {
+  font-family: "Cormorant", serif; font-style: italic; font-weight: 500;
+  font-size: 17pt; line-height: 1.25; color: var(--rose); margin: 0;
+}
+.cover .rule { width: 18mm; height: 1px; background: var(--tan); margin: 8mm 0 0; }
+.cover .brand {
+  position: absolute; left: 24mm; bottom: 14mm;
+  font-size: 7.5pt; letter-spacing: 0.24em; text-transform: uppercase; color: var(--terra);
+}
+.cover .handle {
+  position: absolute; right: 24mm; bottom: 14mm;
+  font-size: 7.5pt; letter-spacing: 0.06em; color: var(--sage);
+}
+
+/* ---------- Páginas de apertura ---------- */
+.section { break-before: page; }
+.opener-photo {
+  width: 100%; height: 70mm; border-radius: 2mm;
+  background-size: cover; background-position: center;
+  margin: 0 0 9mm;
+}
+.label {
+  font-size: 7.8pt; letter-spacing: 0.26em; text-transform: uppercase;
+  font-weight: 700; color: var(--sage); margin: 0 0 3mm;
+}
+h1.chapter {
+  font-family: "Cormorant", serif; font-weight: 600;
+  font-size: 27pt; line-height: 1.08; color: var(--terra);
+  margin: 0 0 4mm;
+}
+.deck {
+  font-family: "Cormorant", serif; font-style: italic; font-weight: 500;
+  font-size: 14.5pt; line-height: 1.32; color: var(--rose);
+  margin: 0 0 9mm; max-width: 135mm;
+}
+.deck::after { content: ""; display: block; width: 16mm; height: 1px; background: var(--tan); margin-top: 7mm; }
+.lead { font-size: 11.6pt; line-height: 1.64; }
+
+/* ---------- Jerarquía ---------- */
+h2 {
+  font-family: "Cormorant", serif; font-weight: 600;
+  font-size: 17.5pt; line-height: 1.18; color: var(--terra);
+  margin: 10mm 0 3.2mm;
+  break-after: avoid;
+}
+h3 {
+  font-family: "Nunito Sans", sans-serif; font-weight: 700;
+  font-size: 10.6pt; color: var(--terra); margin: 6mm 0 2.4mm;
+  break-after: avoid;
+}
+.intro-line { break-after: avoid; }
+
+/* ---------- Listas ---------- */
+ul, ol { margin: 0 0 4mm; padding: 0; list-style: none; }
+ul li {
+  position: relative; padding-left: 6.5mm; margin: 0 0 2.2mm;
+  break-inside: avoid;
+}
+ul li::before {
+  content: ""; position: absolute; left: 0.6mm; top: 2.55mm;
+  width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--tan);
+}
+ol { counter-reset: step; }
+ol li {
+  position: relative; padding-left: 9.5mm; margin: 0 0 2.8mm;
+  counter-increment: step; break-inside: avoid;
+}
+ol li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.4mm;
+  width: 6mm; height: 6mm; border-radius: 50%;
+  border: 1px solid var(--sage); color: var(--terra);
+  font-size: 8pt; font-weight: 700; line-height: 5.6mm; text-align: center;
+}
+li strong { color: var(--terra); }
+
+/* ---------- Recuadros ---------- */
+.box {
+  background: var(--surface);
+  border-left: 2.4px solid var(--sage);
+  border-radius: 0 2mm 2mm 0;
+  padding: 4.6mm 6mm 2.4mm;
+  margin: 6mm 0 6mm;
+  break-inside: avoid;
+}
+.box .tag {
+  font-size: 7.4pt; letter-spacing: 0.24em; text-transform: uppercase;
+  font-weight: 700; color: var(--sage); margin: 0 0 1.8mm;
+}
+.box.consejo { border-left-color: var(--tan); }
+.box.consejo .tag { color: #A88552; }
+.box.atencion { border-left-color: var(--rose); }
+.box.atencion .tag { color: var(--rose); }
+.box.nota { border-left-color: var(--beige); background: transparent; border-left-width: 2.4px; }
+.box.nota .tag { color: var(--ink-soft); }
+.box p { margin-bottom: 2.4mm; }
+.box ol, .box ul { margin-bottom: 2mm; }
+
+/* ---------- Cita ---------- */
+.quote {
+  font-family: "Cormorant", serif; font-style: italic; font-weight: 500;
+  font-size: 17pt; line-height: 1.3; color: var(--terra);
+  margin: 7mm 0 7mm; padding: 0 0 0 7mm;
+  border-left: 1px solid var(--tan);
+  break-inside: avoid;
+}
+
+/* ---------- Transición entre capítulos ---------- */
+.next {
+  margin-top: 7mm; padding-top: 4mm;
+  border-top: 1px solid var(--beige);
+  color: var(--ink-soft); font-size: 10.4pt;
+  break-inside: avoid;
+}
+.next .tag {
+  display: block; font-size: 7.4pt; letter-spacing: 0.24em; text-transform: uppercase;
+  font-weight: 700; color: var(--sage); margin-bottom: 1.5mm;
+}
+
+/* ---------- Índice ---------- */
+.toc { margin-top: 4mm; }
+.toc .part {
+  font-size: 7.6pt; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;
+  color: var(--sage); margin: 7mm 0 2.5mm;
+}
+.toc .row {
+  display: flex; align-items: baseline; gap: 4mm;
+  padding: 2.2mm 0; border-bottom: 1px solid #EADFCF;
+}
+.toc .n { width: 8mm; font-family: "Cormorant", serif; font-weight: 600; font-size: 14pt; color: var(--tan); }
+.toc .t { flex: 1; font-size: 10.6pt; }
+
+/* ---------- Glosario ---------- */
+.glossary dt {
+  font-family: "Cormorant", serif; font-weight: 600; font-size: 14pt; color: var(--terra);
+  margin: 4.5mm 0 0.8mm; break-after: avoid;
+}
+.glossary dd { margin: 0 0 1mm; padding: 0; }
+
+/* ---------- Hojas imprimibles ---------- */
+.sheet { break-before: page; }
+.sheet-head { border-bottom: 1px solid var(--sage); padding-bottom: 4mm; margin-bottom: 6mm; }
+.sheet-head .label { margin-bottom: 1.5mm; }
+.sheet-head h2 { margin: 0 0 1.5mm; font-size: 21pt; }
+.sheet-head p { margin: 0; color: var(--ink-soft); font-size: 10.2pt; }
+.field { margin: 0 0 5mm; break-inside: avoid; }
+.field .q { font-weight: 700; color: var(--terra); font-size: 10.4pt; margin-bottom: 1mm; }
+.field .hint { font-size: 9.4pt; color: var(--ink-soft); font-style: italic; margin-bottom: 1mm; }
+.line { height: 7.6mm; border-bottom: 1px solid var(--beige); }
+.mini { font-size: 9.6pt; color: var(--ink-soft); }
+.check-list li::before { border-radius: 1px; width: 3mm; height: 3mm; background: transparent; border: 1px solid var(--sage); top: 1.6mm; left: 0; }
+.check-list li { padding-left: 7.5mm; }
+table.track { width: 100%; border-collapse: collapse; margin: 2mm 0 6mm; font-size: 9.6pt; }
+table.track th {
+  text-align: left; font-weight: 700; color: var(--terra);
+  border-bottom: 1px solid var(--sage); padding: 2mm 2mm;
+}
+table.track td { border-bottom: 1px solid var(--beige); height: 11.5mm; padding: 1mm 2mm; vertical-align: middle; }
+table.track td.day { width: 25mm; color: var(--terra); font-weight: 600; }
+table.track td.mark { width: 20mm; }
+.box-sq { display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid var(--sage); border-radius: 1px; vertical-align: middle; }
+.prio { border: 1px solid var(--beige); border-radius: 2mm; padding: 3mm 5mm 1mm; margin-bottom: 4mm; break-inside: avoid; }
+.prio .n { font-family: "Cormorant", serif; font-weight: 600; font-size: 13pt; color: var(--tan); }
+
+.keep { break-inside: avoid; }
+.spacer { height: 6mm; }
+.center-page { padding-top: 46mm; }
+
+.sheet .box { margin: 4mm 0 0; }
+.sheet h3 { margin-top: 4mm; }
+.toc .n.dot::before { content: ""; display:inline-block; width:2mm; height:2mm; border-radius:50%; background: var(--sage); }
+.prio .line { height: 6.6mm; }
+.prio .mini { margin-top: 1.4mm !important; }
+.sheet .sheet-head { margin-bottom: 5mm; }
+.sheet .prio { margin-bottom: 3mm; padding-top: 2.4mm; }
+.sheet ul li { margin-bottom: 1.4mm; }
